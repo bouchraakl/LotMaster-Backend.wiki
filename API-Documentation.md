@@ -19,5 +19,53 @@ The Parking Management System API provides a comprehensive set of endpoints and 
 ### Purpose
 The purpose of the Parking Management System API is to enable developers to interact with the parking management system programmatically. By integrating with the API, developers can create innovative solutions that enhance parking operations, improve user experience, and streamline administrative tasks.
 
+## Modelo
+### URL ENDPOINT
+
+  ```shell
+   http://localhost:8080/api/modelo 
+  ```
+
+### GET
+
+- **Endpoint** 
+
+  ```shell
+    http://localhost:8080/api/modelo?id=1
+  ```
+- **Description**: Retrieves a specific modelo by its ID.
+
+- **Query Params** 
+
+   Parameter | Type | Description
+   -- | -- | --
+   id | int | The ID of the model
+
+- **Success Response**
+
+  ```shell
+    HTTP/1.1 200 OK
+   Content-Type: application/json
+   {
+    "id": 1,
+    "cadastro": "2023-05-19T19:12:33.926351",
+    "atualizacao": null,
+    "ativo": false,
+    "nome": "MODELO X",
+    "marca": {
+        "id": 1,
+        "cadastro": "2023-05-19T19:12:29.813295",
+        "atualizacao": null,
+        "ativo": false,
+        "nome": "MARCA X"
+    }
+   }
+  ```
+
+
+
+
+
+
 
 
