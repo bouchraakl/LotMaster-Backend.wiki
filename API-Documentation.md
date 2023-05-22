@@ -173,6 +173,55 @@ The purpose of the Parking Management System API is to enable developers to inte
   500 | application/json | {"error": "Internal Server Error", "message": "An unexpected error occurred.", "status": 500}
   503 | application/json | {"error": "Service Unavailable", "message": "The service is currently unavailable.", "status": 503}
 
+### Modelo POST Endpoint
+
+  ```shell
+    http://localhost:8080/api/modelo
+  ```
+- **Description**: Creates a new modelo.
+
+- **Body** 
+   - **Content type** : application/json
+
+   ```shell
+   {
+    "cadastro": "2023-05-19T18:43:00",
+    "nome": "MODELO X",
+    "marca": {
+        "id": 1
+    }
+    }
+   ```
+
+- **Success Response**
+
+  ```shell
+   HTTP/1.1 201 Created
+   Content-Type: application/json
+
+   {
+     "id": 3,
+     "cadastro": "2023-05-19T18:43:00",
+     "atualizacao": null,
+     "ativo": false,
+     "nome": "MODELO X",
+     "marca": {
+         "id": 1,
+         "cadastro": "2023-05-19T19:12:29.813295",
+         "atualizacao": null,
+         "ativo": false,
+         "nome": "MARCA X"
+    }
+    }
+
+  ```
+- **Failure Responses**
+
+  Status Code | Content-Type | Response Body
+  -- | -- | --
+  400 | application/json | {"error": "Bad Request", "message": "Validation error", "status": 400, "details": ["O nome do modelo não pode ser nulo.", "O nome do modelo não pode ser vazio.", "O nome do condutor deve ter no máximo 40 caracteres.", "O objeto marca não foi informado."]}
+  500 | application/json | {"error": "Internal Server Error", "message": "An unexpected error occurred.", "status": 500}
+  503 | application/json | {"error": "Service Unavailable", "message": "The service is currently unavailable.", "status": 503}
 
 
 
